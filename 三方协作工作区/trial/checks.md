@@ -12,8 +12,8 @@
 | 轮次 | 第 1 轮 |
 | 计划版本 | main@3982d9584af40badc93f5d2c33cb76dea7a936cf（[PLAN.md](../PLAN.md) blob 830ec6ae4961d3be8e5613fc9ece113ed45da89f；与 M1、M2 所依据计划一致） |
 | 基线 SHA | `b2865b83e6db6e0d774a32fbb05af5d696058749` |
-| 主交付 SHA | `【主交付提交后回填】`（M3 主交付提交） |
-| 交付 SHA | `【最终交付提交后回填】`（回填主交付 SHA 与推送复测结果的最终提交；主交付与最终提交均列入第 6 节回传清单） |
+| 主交付 SHA | `01894546302a248b73d51c59544071be98ea99ea`（M3 主交付提交；回填与推送复测追加提交另计，见第 6 节回传清单） |
+| 交付 SHA | `01894546302a248b73d51c59544071be98ea99ea`（M3 主交付提交；回填与推送复测追加提交的 SHA 见第 6 节与 WB-03 向 Muse 的回传消息） |
 | 验收项编号 | M3-1、M3-2、M3-3 |
 | 证据位置 | `三方协作工作区/trial/quickstart.md`、`三方协作工作区/trial/run.md`、`三方协作工作区/trial/checks.md` |
 
@@ -79,14 +79,14 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-21 10:20~10:21 | 读取计划与拉取最新代码 | 无报错 | 无 | 已检查项：`git status --short` 工作区干净；`git pull` 返回 `Already up to date.`；main HEAD = `b2865b83e6db6e0d774a32fbb05af5d696058749`；`三方协作工作区/PLAN.md` blob = `830ec6ae4961d3be8e5613fc9ece113ed45da89f`；第 3 节 M3 白名单为 `trial/quickstart.md`、`trial/run.md`、`trial/checks.md`；依赖 M1 `9232f5940fca37503f29ac48826e11938cbf9df0`、M2 `b2865b83e6db6e0d774a32fbb05af5d696058749` | 本表第 1 行；本地克隆 `D:/AI合体/workbuddy-workspace` |
 | 2 | 2026-12-21 10:21~10:23 | 写入 M3 白名单三个文件并核对相对链接 | 无报错 | 无 | 已检查项：仅新增 `三方协作工作区/trial/` 下 `quickstart.md`、`run.md`、`checks.md`；`quickstart.md` 第 7 节 7 条相对链接逐条核对均指向真实存在文件；共用字段 9 项与 `handoff/assignment.md` 第 1 节一致；未改动 `PLAN.md`、`README.md`、`.github/`、`handoff/`、`review/` | 本表第 2 行；第 5 节自检项与结果 |
-| 3 | 2026-12-21 10:23~10:24 | 提交并推送 M3 主交付 | 无报错 | 无 | 已检查项：主交付提交 `【主交付SHA】` 文件清单仅含 `三方协作工作区/trial/quickstart.md`、`run.md`、`checks.md` 三个白名单文件；`git push origin main` 返回 `【推送结果】` | 本表第 3 行；主交付提交 `【主交付SHA】` |
-| 4 | 2026-12-21 10:24~10:25 | 回填交付 SHA 与推送复测结果 | 无报错 | 无 | 已检查项：回填提交 `【最终交付SHA】` 仅修改 `trial/run.md`、`trial/checks.md` 的版本与回传字段；`git push origin main` 返回 `【复测推送结果】`；远端 `main` = `【最终交付SHA】` | 本表第 4 行；第 1、6 节 |
+| 3 | 2026-12-21 10:23~10:24 | 提交并推送 M3 主交付 | 无报错 | 无 | 已检查项：主交付提交 `01894546302a248b73d51c59544071be98ea99ea` 文件清单仅含 `三方协作工作区/trial/quickstart.md`、`run.md`、`checks.md` 三个白名单文件；`git push origin main` 返回 `b2865b8..0189454  main -> main` | 本表第 3 行；主交付提交 `01894546302a248b73d51c59544071be98ea99ea` |
+| 4 | 2026-12-21 10:24~10:25 | 回填交付 SHA 与推送复测结果 | 无报错 | 无 | 已检查项：本回填提交仅修改 `trial/run.md`、`trial/checks.md` 的版本与回传字段，提交 SHA 见 WB-03 向 Muse 的回传消息及远端 `main`（不在本提交内自指预填）；`git push origin main` 推送复测结果见回传消息，主交付推送实测 `b2865b8..0189454  main -> main` | 本表第 4 行；第 1、6 节 |
 
 ## 5. 自检项与结果
 
 | 检查项 | 结果 | 证据 |
 | --- | --- | --- |
-| 仅新增/修改 M3 白名单内三个文件 | 通过 | 主交付提交 `【主交付SHA】` 与回填提交 `【最终交付SHA】` 文件清单：`三方协作工作区/trial/quickstart.md`、`run.md`、`checks.md` |
+| 仅新增/修改 M3 白名单内三个文件 | 通过 | 主交付提交 `01894546302a248b73d51c59544071be98ea99ea` 与本回填提交文件清单：`三方协作工作区/trial/quickstart.md`、`run.md`、`checks.md` |
 | 未修改 `PLAN.md`、`README.md`、`.github/`、M1 `handoff/`、M2 `review/` 及白名单外任何路径 | 通过 | 上述两次提交文件清单；本文件第 4 节第 2 行 |
 | 指南六项齐全且全部相对链接可打开 | 通过 | `trial/quickstart.md` 第 1~7 节；本文件第 3 节 M3-1 |
 | 共用字段与 M1 完全一致，交付 SHA 提交后回填、未编造真实 SHA | 通过 | `trial/run.md` 第 1 节；本文件第 1 节；对照 `handoff/assignment.md` 第 1 节 |
@@ -102,9 +102,9 @@
 | 项目名 / 模块号 / 窗口 / 轮次 | 三方协作工作区 / M3 / WB-03 / 第 1 轮 |
 | 计划版本 | main@3982d9584af40badc93f5d2c33cb76dea7a936cf（[PLAN.md](../PLAN.md) blob 830ec6ae4961d3be8e5613fc9ece113ed45da89f） |
 | 基线 SHA | `b2865b83e6db6e0d774a32fbb05af5d696058749` |
-| 主交付 SHA | `【主交付SHA】` |
-| 交付 SHA（最终提交） | `【最终交付SHA】` |
-| 其他提交 SHA | 无（共两次提交：主交付 + 回填复测） |
+| 主交付 SHA | `01894546302a248b73d51c59544071be98ea99ea`（推送结果 `b2865b8..0189454  main -> main`） |
+| 交付 SHA（最终提交） | 本回填与推送复测提交；SHA 由 WB-03 在回传消息中原样提供并对应远端 `main` 最终 HEAD（不在本提交内自指预填） |
+| 其他提交 SHA | 共两次提交：主交付 `01894546302a248b73d51c59544071be98ea99ea` + 回填与推送复测提交（见回传消息） |
 | 变更文件 | `三方协作工作区/trial/quickstart.md`、`三方协作工作区/trial/run.md`、`三方协作工作区/trial/checks.md` |
 | 逐项自测结果 | M3-1 通过、M3-2 通过、M3-3 通过（WB-03 自测，见本文件第 3 节；真实审查结论待 Muse 用 M2 表格独立给出） |
 | 日志位置 | `三方协作工作区/trial/checks.md`（本文件第 4 节） |

@@ -12,7 +12,7 @@
 | 轮次 | 第 1 轮 | 首次交付，无返工；模拟演练另见 [checks.md](checks.md) 第 2 节 |
 | 计划版本 | main@3982d9584af40badc93f5d2c33cb76dea7a936cf（[PLAN.md](../PLAN.md) blob 830ec6ae4961d3be8e5613fc9ece113ed45da89f；与 M1、M2 所依据计划一致） | 以 `三方协作工作区/PLAN.md` 当前版本为准 |
 | 基线 SHA | `b2865b83e6db6e0d774a32fbb05af5d696058749` | 派单前实测 main HEAD（M2 合格交付提交） |
-| 交付 SHA | 提交后回传；回填见 [checks.md](checks.md) 第 1、6 节 | 不预填、不编造；提交后原样回传 |
+| 交付 SHA | `01894546302a248b73d51c59544071be98ea99ea`（M3 主交付提交；回填与推送复测追加提交另计，见 [checks.md](checks.md) 第 1、6 节回传清单） | 提交后实测回填；各次提交 SHA 均向 Muse 原样回传 |
 | 验收项编号 | M3-1、M3-2、M3-3 | 按 [PLAN.md](../PLAN.md) 第 3 节 M3 验收清单顺序 |
 | 证据位置 | `三方协作工作区/trial/quickstart.md`、`三方协作工作区/trial/run.md`、`三方协作工作区/trial/checks.md` | 指向可复核文件、日志与提交 |
 
@@ -53,9 +53,9 @@
 
 | 文件路径（相对 `三方协作工作区/`） | 变更类型 | 对应验收项编号 | 对应提交 SHA | 自测证据位置 |
 | --- | --- | --- | --- | --- |
-| `trial/quickstart.md` | 新增 | M3-1 | 提交后回填，见 [checks.md](checks.md) 第 1、6 节 | `trial/checks.md` 第 3 节 M3-1、第 4 节 |
-| `trial/run.md` | 新增 | M3-2 | 提交后回填，见 [checks.md](checks.md) 第 1、6 节 | `trial/checks.md` 第 3 节 M3-2、第 4 节 |
-| `trial/checks.md` | 新增 | M3-3 | 提交后回填，见 [checks.md](checks.md) 第 1、6 节 | `trial/checks.md` 第 2、3、4 节 |
+| `trial/quickstart.md` | 新增 | M3-1 | `01894546302a248b73d51c59544071be98ea99ea` | `trial/checks.md` 第 3 节 M3-1、第 4 节 |
+| `trial/run.md` | 新增 | M3-2 | `01894546302a248b73d51c59544071be98ea99ea`（回填提交另计，见 [checks.md](checks.md) 第 6 节） | `trial/checks.md` 第 3 节 M3-2、第 4 节 |
+| `trial/checks.md` | 新增 | M3-3 | `01894546302a248b73d51c59544071be98ea99ea`（回填提交另计，见 [checks.md](checks.md) 第 6 节） | `trial/checks.md` 第 2、3、4 节 |
 
 > 只列出本模块白名单内文件；白名单外变更一律不得出现在本表，出现即视为越界。
 
@@ -77,7 +77,7 @@
 
 | 轮次 | 返工前交付 SHA | 返工后交付 SHA | 触发问题（Muse 打回条款与位置） | 修复内容 | 复测结果 |
 | --- | --- | --- | --- | --- | --- |
-| 首次交付，无返工 | 无 | 提交后回填，见 `trial/checks.md` 第 1、6 节 | 无 | 无 | 见 `trial/checks.md` 第 4 节 |
+| 首次交付，无返工 | 无 | `01894546302a248b73d51c59544071be98ea99ea`（回填提交另计，见 `trial/checks.md` 第 1、6 节） | 无 | 无 | 见 `trial/checks.md` 第 4 节 |
 
 > 模拟案例中的「第一轮缺证据 → 退回补齐 → 复审」仅为演练，见 `trial/checks.md` 第 2 节，不计入本表真实轮次与进度。
 
