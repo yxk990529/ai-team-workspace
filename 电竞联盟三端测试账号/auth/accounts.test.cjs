@@ -179,8 +179,9 @@ test('B2 验证码一次有效：错误码、已消费码、跨店码被拒；�
     const denied = await bare.otp('star', synthPhone(103), 400);
     c.match(denied.error, /暂未接入短信服务/, '普通模式未接短信时明确拒绝发码');
     c.no(JSON.stringify(denied), 'demoCode', '拒绝响应不回显演示码');
-    const quick = await bare.login('star', 'admin', undefined, 401);
-    c.match(quick.error, /登录码不正确/, '普通模式不能通过演示快捷入口登录');
+    const quick = await bare.api('login', { body: { role: 'admin', code: '', demo: true }, status: 401 });
+    c.match(quick.error, /登录码不正确/, '普通模式实际发送 demo:true 快捷登录请求仍被拒绝');
+    c.ok(!quick.token, '快捷登录被拒响应不含会话令牌');
     const forced = await bare.api('phone', { body: { phone: synthPhone(103), code: '888888', demo: true }, status: 400 });
     c.eq(typeof forced.error, 'string', '携带 demo:true 的手机号登录仍被拒绝');
     const demoFlag = await bare.api('otp', { body: { phone: synthPhone(103), demo: true }, status: 400 });
@@ -263,10 +264,36 @@ test('B3 矩阵角色限制：A/P/B 边界、跨店隔离、拒绝操作后业�
   await h.api('state', { club: 'ace', token: b.token, status: 403 });
   c.ok(true, 'star 的 P/B 会话均不能访问 ace 私有数据');
 
-  const starAfter = await h.api('state', { token: (await phoneAuth(h, 'star', phoneA)).session.token });
+  const aFresh = (await phoneAuth(h, 'star', phoneA)).session;
+  const starAfter = await h.api('state', { token: aFresh.token });
   const ledgerAfter = (await h.api('platform', { club: '', token: owner })).orders.length;
   c.eq(JSON.stringify({ version: starAfter.state.version, members: starAfter.state.members, orders: starAfter.state.orders }), snapshotAfterOrder, 'B/跨店拒绝操作后 star 成员、订单与版本不变');
   c.eq(ledgerAfter, ledgerBefore, '拒绝操作后平台流水不变');
+
+  // P 打手越权：P 不能确认他人（B）的待验收订单；拒绝后成员、订单与账目不变
+  const pAccepted = await h.api('action', {
+    token: p.token, body: { version: await h.versionOf(p.token), action: 'accept', payload: { id: orderId } }
+  });
+  c.eq(pAccepted.state.orders.find(o => o.id === orderId).status, 'active', 'P 接单后 B 的订单进入服务中');
+  const pFinished = await h.api('action', {
+    token: p.token, body: { version: pAccepted.state.version, action: 'finish', payload: { id: orderId, proof: '提交待验收' } }
+  });
+  c.eq(pFinished.state.orders.find(o => o.id === orderId).status, 'review', 'P 提交完单后订单进入待验收');
+  const beforeDeny = await h.api('state', { token: aFresh.token });
+  const ledgerBeforeDeny = (await h.api('platform', { club: '', token: owner })).orders.length;
+  const pConfirm = await h.api('action', {
+    token: p.token, body: { version: pFinished.state.version, action: 'confirm', payload: { id: orderId } }, status: 400
+  });
+  c.match(pConfirm.error, /当前身份无法操作这笔订单/, 'P 确认 B 的待验收订单被拒绝');
+  const afterDeny = await h.api('state', { token: aFresh.token });
+  c.eq(afterDeny.state.orders.find(o => o.id === orderId).status, 'review', 'P 越权确认被拒后订单仍为待验收');
+  c.eq(
+    JSON.stringify({ version: afterDeny.state.version, members: afterDeny.state.members, orders: afterDeny.state.orders }),
+    JSON.stringify({ version: beforeDeny.state.version, members: beforeDeny.state.members, orders: beforeDeny.state.orders }),
+    'P 越权确认被拒后成员、订单与版本不变'
+  );
+  const ledgerAfterDeny = (await h.api('platform', { club: '', token: owner })).orders.length;
+  c.eq(ledgerAfterDeny, ledgerBeforeDeny, 'P 越权确认被拒后平台流水与账目不变');
   t.diagnostic('B3 断言通过 ' + c.value + ' 项');
 });
 
