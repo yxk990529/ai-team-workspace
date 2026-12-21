@@ -149,3 +149,37 @@ STARTEAM_ROOT="<STARTEAM_ROOT>" STAR_M2_DIR="<工作文件夹>/testdata-rework2"
 产品侧无报错；原始输出保留在工作文件夹 `baseline28-rework.log`、`m2-rework-run1.log`、`m2-rework-run2.log`，隔离库为全新空目录 `testdata-rework1/`、`testdata-rework2/`，未提交仓库。
 
 本次整改仅修改 `auth/accounts.test.cjs`、`auth/checks.md`。未修改任何 `PLAN.md`、源码、既有数据库、其他项目或其他窗口文件；未提交手机号、验证码、登录码、令牌、密钥、数据库或未脱敏截图。M2 真实审查结论由 Muse 给出，本窗口不代签。
+
+---
+
+# M2 窗口归属补证（二次终审退回项 · WB-02）
+
+| 项 | 内容 |
+| --- | --- |
+| 项目 / 模块 | 电竞联盟三端测试账号 / M2 账号权限回归（窗口归属补证） |
+| 窗口 / 轮次 | WB-02 / 补证轮（依据二次终审退回与 `review/reject-m2-window.md`） |
+| 派单依据 | Codex 第二次终审第 7 节「仅此一项待办」；`review/reject-m2-window.md`（基线 `0fc8374` 引入） |
+| 基线提交 SHA | `0fc8374348d50ce0da38d84d7be7cdcd5a46280c` |
+| 交付提交 SHA | 本次推送后在回报中给出，不在本文件自引用 |
+| 执行时间 | 2026-12-21 15:17（UTC+8） |
+| 本轮范围 | 仅追加本节说明；**不改测试代码、不改源码、不改其他任何文件** |
+
+## 8. 署名差异核对与结论
+
+二次终审指出：M2 首轮 `4b9404b5` 署名 WB-02，整改轮 `14e8d0cd` 署名 WB-01，与第 2、3 节「仅 WB-02 可写 M2」不符。WB-02 按派单逐项核对提交对象与本地执行证据，如实说明如下。
+
+| 提交 | 角色 | 提交对象（author / committer） | 时间（UTC+8） |
+| --- | --- | --- | --- |
+| `4b9404b5` | 首轮交付 | `WB-02 Executor <wb02@ai-team-workspace.local>` | 2026-12-21 11:09:54 |
+| `14e8d0cd` | 整改轮交付 | `WB-01 Executor <wb01-executor@local.invalid>` | 2026-12-21 14:39:00 |
+
+核对命令与可核对事实（证据均在本机工作文件夹，不进仓库）：
+
+1. `git show -s --format='%an <%ae> / %cn <%ce>' <SHA>`：上表署名对象即命令原样输出，未做加工。
+2. 本地 M2 仓库 `电竞联盟三端测试账号-M2/repo` 的 `user.name` / `user.email` 为 `WB-01 Executor` / `wb01-executor@local.invalid`。整改轮提交时该仓库 git 身份停留在此配置，未切回 WB-02。
+3. 两轮工作文件夹均为 `电竞联盟三端测试账号-M2/`，整改轮日志 `m2-rework-run1.log`、`m2-rework-run2.log`、`baseline28-rework.log` 与全新隔离库 `testdata-rework1/`、`testdata-rework2/` 按时间连续留存，和首轮 `m2-run1.log`～`m2-run7.log`、`testdata-r2/`～`testdata-r7/` 同处一个工作目录，未见第二个独立执行主体留下的目录或日志。
+4. `git diff-tree --name-only 14e8d0cd`：整改轮变更文件恰为白名单 `auth/accounts.test.cjs`、`auth/checks.md` 两份，无越界文件。
+
+**结论（如实）**　署名差异为**整改轮提交时的 git 身份配置未切回 WB-02** 所致：本地仓库沿用 WB-01 身份，故 `14e8d0cd` 的 author/committer 记为 WB-01；首轮 `4b9404b5` 已按 WB-02 身份正确署名。现有可核对证据（同一工作文件夹、连续日志与隔离库、Codex 已核实代码 45/45 一致且功能 77/77 通过、无越界文件）一致指向「同一执行主体按 Muse 派单连续完成 M2 两轮，仅提交署名配置疏漏」，未发现第二个独立窗口代领的证据；本窗口不据此替 Muse 下最终认定，交由 Muse 核对原记录裁定。
+
+本轮 WB-02 领单补证，**仅追加本节说明，不修改 `auth/accounts.test.cjs`**：测试代码经二次终审复核无缺陷（基线 28/28、新增 77/77、零失败零跳过），按派单「测试代码无缺陷时无需更改」保持不变。本节以 WB-02 身份提交，作为窗口归属的正式补证记录；原 `4b9404b5`、`14e8d0cd` 提交与日志保留不改，不改写历史。提交后交 Muse 复审，仅送审 M2，不动 M1、M3。
