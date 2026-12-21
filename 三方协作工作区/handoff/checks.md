@@ -12,7 +12,7 @@
 | 轮次 | 第 1 轮 |
 | 计划版本 | main@3982d9584af40badc93f5d2c33cb76dea7a936cf（PLAN.md blob 830ec6ae4961d3be8e5613fc9ece113ed45da89f） |
 | 基线 SHA | 3982d9584af40badc93f5d2c33cb76dea7a936cf |
-| 交付 SHA | 提交后回传（本文件随 M1 一起提交，提交 SHA 由 Muse 按回传与 GitHub 记录核验） |
+| 交付 SHA | 12081c05bf2bf0f4aa20040d253795f338081465（M1 主交付提交；复测记录追加提交另计，见回传清单） |
 | 验收项编号 | M1-1、M1-2、M1-3 |
 | 证据位置 | `三方协作工作区/handoff/assignment.md`、`三方协作工作区/handoff/delivery.md`、`三方协作工作区/handoff/checks.md` |
 
@@ -64,15 +64,15 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-21 09:53~10:03 | 读取仓库与 `三方协作工作区/PLAN.md` | 访问 `yxk990529/ai-team-workspace` 返回 404 Not Found（当时仓库未公开）；重新授权连接器后仍为 404 | 无法获取计划版本、基线 SHA 与 M1/M2 验收清单，M1 提交阻塞 | 仓库改为公开后于 10:03 复测成功：读到 main HEAD `3982d9584af40badc93f5d2c33cb76dea7a936cf` 与 `三方协作工作区/PLAN.md`（blob `830ec6ae4961d3be8e5613fc9ece113ed45da89f`），阻塞解除；期间未改动任何仓库文件 | 本表第 1 行；本文件第 1 节字段 |
 | 2 | 2026-12-21 10:04~10:05 | 提交 M1 白名单文件 | 写入 `三方协作工作区/handoff/assignment.md` 返回 403 Resource not accessible by integration；改为公开并重新请求连接后复测仍为 403 | 读取正常但 GitHub 连接器对应集成无本仓库 Contents 写权限，无法生成 M1 交付提交与交付 SHA | 改用方案 B 本地 git 提交；期间仅在本地工作区生成三份 M1 文件，未改动仓库任何文件 | 本表第 2 行；本地 `handoff/assignment.md` 等三份文件 |
-| 3 | 2026-12-21 10:08 | 本地 `git push origin main` | `fatal: User cancelled dialog.` / `fatal: could not read Username for 'https://github.com': terminal prompts disabled`，凭据交互被环境安全策略拦截 | 本地提交已生成但尚未推送到 GitHub，交付 SHA 未生效；远端 main 仍为基线 `3982d9584af40badc93f5d2c33cb76dea7a936cf` | 保留本地提交与原始报错，待配置可用的本机推送凭据（PAT 或 SSH）后复测推送；不再重复触发被拦截的凭据弹窗 | 本表第 3 行；本地克隆 `D:/AI合体/workbuddy-workspace` |
+| 3 | 2026-12-21 10:08 | 本地 `git push origin main` | `fatal: User cancelled dialog.` / `fatal: could not read Username for 'https://github.com': terminal prompts disabled`，凭据交互被环境安全策略拦截 | 本地提交已生成但尚未推送到 GitHub，交付 SHA 未生效；远端 main 仍为基线 `3982d9584af40badc93f5d2c33cb76dea7a936cf` | 保留原始报错；10:10 用户确认本机凭据已登录后复测推送成功：`3982d95..12081c0  main -> main`，远端 main 更新为 `12081c05bf2bf0f4aa20040d253795f338081465`；三份文件经 GitHub 目录读取核对均存在 | 本表第 3 行；远端 `main` 提交 `12081c05bf2bf0f4aa20040d253795f338081465` |
 
 ## 5. 自检项与结果
 
 | 检查项 | 结果 | 证据 |
 | --- | --- | --- |
-| 仅新增/修改 M1 白名单内三个文件 | 通过（本地自检；提交待权限恢复） | 拟提交文件清单：`三方协作工作区/handoff/assignment.md`、`三方协作工作区/handoff/delivery.md`、`三方协作工作区/handoff/checks.md` |
-| 未修改 `PLAN.md`、`README.md`、`.github/` 及其他窗口文件 | 通过（本地自检） | 拟提交文件清单 |
+| 仅新增/修改 M1 白名单内三个文件 | 通过 | 提交 `12081c05bf2bf0f4aa20040d253795f338081465` 文件清单：`三方协作工作区/handoff/assignment.md`、`delivery.md`、`checks.md` |
+| 未修改 `PLAN.md`、`README.md`、`.github/` 及其他窗口文件 | 通过 | 提交 `12081c05bf2bf0f4aa20040d253795f338081465` 文件清单 |
 | 示例数据与真实记录已明确区分并标注 | 通过 | 本文件第 2 节 |
 | 共用字段齐全，未编造真实 SHA 与验收编号 | 通过 | 本文件第 1 节；`handoff/assignment.md` 第 1 节；`handoff/delivery.md` 第 1 节 |
-| 提交信息含模块号并符合计划第 4 节格式 | 待提交时生效 | 拟用提交信息：`[三方协作工作区][M1 派单与交付模板] 完成派单模板、交付模板与示例自测记录` |
-| 报错原样保留并追加复测结果 | 通过 | 本文件第 4 节 |
+| 提交信息含模块号并符合计划第 4 节格式 | 通过 | 提交信息：`[三方协作工作区][M1 派单与交付模板] 完成派单模板、交付模板与示例自测记录` |
+| 报错原样保留并追加复测结果 | 通过 | 本文件第 4 节第 1~3 行 |
