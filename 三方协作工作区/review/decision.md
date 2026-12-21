@@ -13,7 +13,7 @@
 | 轮次 | 第 1 轮 | 与复测、返工记录对应 |
 | 计划版本 | main@3982d9584af40badc93f5d2c33cb76dea7a936cf（PLAN.md blob 830ec6ae4961d3be8e5613fc9ece113ed45da89f） | 以 `三方协作工作区/PLAN.md` 当前版本为准 |
 | 基线 SHA | 9232f5940fca37503f29ac48826e11938cbf9df0 | 派单前实测（M2 开工前 main HEAD） |
-| 交付 SHA | 提交后回传 | 派单时留空；提交后原样回传并回填，见 `review/checks.md` 回传清单 |
+| 交付 SHA | 5000ddf789c18b9a13274a80cb8fca62ccc37524（M2 主交付提交；复测记录追加提交另计，见 `review/checks.md` 回传清单） | 派单时留空；提交后原样回传并回填，见 `review/checks.md` 回传清单 |
 | 验收项编号 | M2-1、M2-2、M2-3 | 按 PLAN.md 第 3 节清单顺序编号 |
 | 证据位置 | `三方协作工作区/review/patrol.md`、`三方协作工作区/review/decision.md`、`三方协作工作区/review/checks.md` | 指向可复核的文件、日志或提交 |
 

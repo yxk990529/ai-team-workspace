@@ -12,7 +12,7 @@
 | 轮次 | 第 1 轮 |
 | 计划版本 | main@3982d9584af40badc93f5d2c33cb76dea7a936cf（PLAN.md blob 830ec6ae4961d3be8e5613fc9ece113ed45da89f） |
 | 基线 SHA | 9232f5940fca37503f29ac48826e11938cbf9df0 |
-| 交付 SHA | 提交后回传（主交付提交生成后回填，见第 6 节回传清单） |
+| 交付 SHA | 5000ddf789c18b9a13274a80cb8fca62ccc37524（M2 主交付提交；复测记录追加提交另计，见第 6 节回传清单） |
 | 验收项编号 | M2-1、M2-2、M2-3 |
 | 证据位置 | `三方协作工作区/review/patrol.md`、`三方协作工作区/review/decision.md`、`三方协作工作区/review/checks.md` |
 
@@ -88,18 +88,18 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-21 10:17~10:18 | 读取计划与拉取最新代码 | 无报错 | 无 | 已检查项：`git status --short` 工作区干净；`git pull` 返回 `Already up to date.`；main HEAD = `9232f5940fca37503f29ac48826e11938cbf9df0`；`三方协作工作区/PLAN.md` blob = `830ec6ae4961d3be8e5613fc9ece113ed45da89f`；第 3 节 M2 白名单为 `review/patrol.md`、`review/decision.md`、`review/checks.md` | 本表第 1 行；本地克隆 `D:/AI合体/workbuddy-workspace` |
 | 2 | 2026-12-21 10:18 | 写入 M2 白名单三个文件 | 无报错 | 无 | 已检查项：仅新增 `三方协作工作区/review/` 下 `patrol.md`、`decision.md`、`checks.md`；共用字段 9 项与 `handoff/assignment.md` 第 1 节逐项一致；未改动 `PLAN.md`、`README.md`、`.github/`、`handoff/` | 本表第 2 行；第 5 节自检项与结果 |
-| 3 | 待提交后回填 | 提交并推送 `main` | 待填（无报错则写明检查项与结果） | 待填 | 待填：提交后回填主交付 SHA 与推送复测结果 | 待填 |
+| 3 | 2026-12-21 10:18 | 提交并推送 `main` | 无报错 | 无 | 已检查项：主交付提交 `5000ddf789c18b9a13274a80cb8fca62ccc37524` 仅含 `三方协作工作区/review/` 下 `patrol.md`、`decision.md`、`checks.md` 三个白名单文件；`git push origin main` 返回 `9232f59..5000ddf  main -> main`，远端 main 已更新 | 本表第 3 行；远端提交 `5000ddf789c18b9a13274a80cb8fca62ccc37524` |
 
 ## 5. 自检项与结果
 
 | 检查项 | 结果 | 证据 |
 | --- | --- | --- |
-| 仅新增/修改 M2 白名单内三个文件 | 通过（本地自检；提交待回填） | `三方协作工作区/review/patrol.md`、`decision.md`、`checks.md` |
-| 未修改 `PLAN.md`、`README.md`、`.github/`、M1 及其他窗口文件 | 通过（本地自检；提交待回填） | `git status` 文件清单；第 4 节第 2 行 |
+| 仅新增/修改 M2 白名单内三个文件 | 通过 | 提交 `5000ddf789c18b9a13274a80cb8fca62ccc37524` 文件清单：`三方协作工作区/review/patrol.md`、`decision.md`、`checks.md` |
+| 未修改 `PLAN.md`、`README.md`、`.github/`、M1 及其他窗口文件 | 通过 | 提交 `5000ddf789c18b9a13274a80cb8fca62ccc37524` 文件清单；第 4 节第 2 行 |
 | 共用字段与 M1 完全一致，未编造真实 SHA 与验收编号 | 通过 | `review/patrol.md` 第 1 节；`review/decision.md` 第 1 节；本文件第 1 节；对照 `handoff/assignment.md` 第 1 节 |
 | 示例数据与真实记录已明确区分并标注；越界路径仅样例列出 | 通过 | `review/patrol.md` 第 3~4 节；本文件第 2 节 |
 | 验收项编号按 M2-1、M2-2、M2-3 顺序逐项对应 | 通过 | 本文件第 3 节；`review/patrol.md` 第 4 节；`review/decision.md` 第 5 节 |
-| 提交信息含模块号并符合计划第 4.2 节格式 | 待提交时生效 | 拟用提交信息：`[三方协作工作区][M2 巡检与审查表] 完成巡检表、审查表与三种输入模拟演练` |
+| 提交信息含模块号并符合计划第 4.2 节格式 | 通过 | 提交信息：`[三方协作工作区][M2 巡检与审查表] 完成巡检表、审查表与三种输入模拟演练` |
 
 ## 6. 回传清单（交给 Muse）
 
@@ -108,8 +108,8 @@
 | 项目名 / 模块号 / 窗口 / 轮次 | 三方协作工作区 / M2 / WB-02 / 第 1 轮 |
 | 计划版本 | main@3982d9584af40badc93f5d2c33cb76dea7a936cf（PLAN.md blob 830ec6ae4961d3be8e5613fc9ece113ed45da89f） |
 | 基线 SHA | `9232f5940fca37503f29ac48826e11938cbf9df0` |
-| 主交付 SHA | 提交后回传（回填于本文件第 1、4、5 节及本表） |
-| 其他提交 SHA | 提交后回传（如有追加记录提交，逐次列出） |
+| 主交付 SHA | `5000ddf789c18b9a13274a80cb8fca62ccc37524` |
+| 其他提交 SHA | 复测记录追加提交另计（该提交 SHA 见 WB-02 向 Muse 的回传消息） |
 | 变更文件 | `三方协作工作区/review/patrol.md`、`三方协作工作区/review/decision.md`、`三方协作工作区/review/checks.md` |
 | 逐项自测结果 | M2-1 通过、M2-2 通过、M2-3 通过（见本文件第 3 节） |
 | 日志位置 | `三方协作工作区/review/checks.md`（本文件第 4 节） |
