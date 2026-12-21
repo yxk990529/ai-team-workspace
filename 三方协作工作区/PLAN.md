@@ -1,5 +1,7 @@
 # 三方协作工作区 · 项目计划
 
+**项目状态**　已结项 · 2026-12-21 · yuan 选择方案 A，接受全部交付并保留两项记录缺口。
+
 **项目目录**　共享 space 与 GitHub 仓库 `yxk990529/ai-team-workspace` 使用同一相对路径 `三方协作工作区/PLAN.md`。本文件只跟踪「三方协作工作区」。其他项目各自建立 `<项目名>/PLAN.md`，单独维护进度和验收记录。
 
 **首期目标**　用一项小型文档任务试跑 Codex、Muse 和 WorkBuddy 的协作流程。交付可复用的派单与交付模板、巡检与审查表，以及一份可复核的演练记录。最终要能从任一验收结论追溯到负责窗口、变更文件、提交版本和检查证据。
@@ -14,10 +16,10 @@
 | 准备 | M1 派单与交付模板 | WB-01 | Muse 下发 M1 | Muse 审查通过 | [`9232f594`](https://github.com/yxk990529/ai-team-workspace/commit/9232f5940fca37503f29ac48826e11938cbf9df0) · [自测与异常复测](https://github.com/yxk990529/ai-team-workspace/blob/9232f5940fca37503f29ac48826e11938cbf9df0/三方协作工作区/handoff/checks.md#L53-L68) |
 | 准备 | M2 巡检与审查表 | WB-02 | Muse 下发 M2 | Muse 审查通过 | [`b2865b83`](https://github.com/yxk990529/ai-team-workspace/commit/b2865b83e6db6e0d774a32fbb05af5d696058749) · [自测与演练](https://github.com/yxk990529/ai-team-workspace/blob/b2865b83e6db6e0d774a32fbb05af5d696058749/三方协作工作区/review/checks.md#L77-L91) |
 | 联合演练 | M3 文档任务试跑 | WB-03 | M1、M2 均通过 Muse 审查，收到两份交付 SHA 和 M3 指令 | Muse 复审通过 | [`d5062f9b`](https://github.com/yxk990529/ai-team-workspace/commit/d5062f9ba0c9694839d1c003ebf0a0a094965a51) · [交付与自测](https://github.com/yxk990529/ai-team-workspace/blob/d5062f9ba0c9694839d1c003ebf0a0a094965a51/三方协作工作区/trial/run.md#L52-L68) |
-| 终审 | 核对三个模块与演练证据 | Codex | Muse 对三个模块均给出合格结论 | 已核查，待补证 | 见第 6 节 |
-| 决策 | 接受或退回 | yuan | Codex 终审通过并报告 | 待 yuan 决定如何处理缺项 | 尚未结项 |
+| 终审 | 核对三个模块与演练证据 | Codex | Muse 对三个模块均给出合格结论 | 已核查，保留两项意见 | 见第 6 节 |
+| 决策 | 接受或退回 | yuan | 已收到 Codex 终审报告 | 接受交付，已结项 | 见第 7 节 |
 
-**执行进度**　Muse 审查通过 **3/3**（2026-12-21）。三个窗口均已交付。Codex 已核查 6 次提交、9 份文件，未发现越界。返工记录和巡检覆盖仍需核实，整体验收暂未通过。
+**执行进度**　Muse 审查通过 **3/3**（2026-12-21）。三个窗口均已交付。Codex 已核查 6 次提交、9 份文件，未发现越界。返工记录和巡检覆盖的证据缺口已记录，yuan 决定直接结项。
 
 **状态维护**　待派单 → 执行中 → 待审查 → 审查通过。打回时改为「返工中」，重新提交后回到「待审查」。Codex 同步更新通过数和证据列。
 
@@ -86,7 +88,7 @@ Codex 终审时逐项勾选，在进度表记录对应提交和证据位置。
 
 ## 6. Codex 终审记录 · 2026-12-21
 
-**结论**　三个模块的交付内容符合第 3 节所列用途。按第 4、5 节复核，建议补齐下列记录后再结项。审查依据为 [`3982d958`](https://github.com/yxk990529/ai-team-workspace/commit/3982d9584af40badc93f5d2c33cb76dea7a936cf) 的计划、[全部交付变更](https://github.com/yxk990529/ai-team-workspace/compare/3982d9584af40badc93f5d2c33cb76dea7a936cf...d5062f9ba0c9694839d1c003ebf0a0a094965a51) 和 yuan 转交的 Muse 交接记录。以下时间均为 UTC+8。
+**终审原结论**　三个模块的交付内容符合第 3 节所列用途。按第 4、5 节复核，建议补齐下列记录后再结项。审查依据为 [`3982d958`](https://github.com/yxk990529/ai-team-workspace/commit/3982d9584af40badc93f5d2c33cb76dea7a936cf) 的计划、[全部交付变更](https://github.com/yxk990529/ai-team-workspace/compare/3982d9584af40badc93f5d2c33cb76dea7a936cf...d5062f9ba0c9694839d1c003ebf0a0a094965a51) 和 yuan 转交的 Muse 交接记录。以下时间均为 UTC+8。
 
 | 模块 | 核查结果 |
 | --- | --- |
@@ -96,11 +98,15 @@ Codex 终审时逐项勾选，在进度表记录对应提交和证据位置。
 
 **抽查 M3-1**　从 [派单与依赖](trial/run.md) 第 1～3 节查得 M1 `9232f594`、M2 `b2865b83`，与交付版本一致。第 5～6 节对应 [入门指南](trial/quickstart.md) 和 [自测记录](trial/checks.md) 第 3～4 节。复核指南六项内容及 40 处相对链接，7 个不同目标均存在。六次提交逐笔符合各自文件白名单和提交格式，三个模块的文件在最终版本均与各自交付版本一致。
 
-### 结项前待核事项
+### 终审时的两项记录缺口与补证建议（结项时保留）
 
 1. **WB-03 补记真实返工，Muse 复核。** [轮次](https://github.com/yxk990529/ai-team-workspace/blob/d5062f9ba0c9694839d1c003ebf0a0a094965a51/三方协作工作区/trial/run.md#L12) 和 [返工表](https://github.com/yxk990529/ai-team-workspace/blob/d5062f9ba0c9694839d1c003ebf0a0a094965a51/三方协作工作区/trial/run.md#L80) 仍写「首次交付，无返工」，与 Muse 交接不符。请保留原记录，在 `trial/run.md` 和 `trial/checks.md` 追加首版打回原因、两次提交及 Muse 复审记录的引用。[日志](https://github.com/yxk990529/ai-team-workspace/blob/d5062f9ba0c9694839d1c003ebf0a0a094965a51/三方协作工作区/trial/checks.md#L82-L83) 记载两个操作时段为 10:23～10:24 和 10:24～10:25，Git 提交时间分别为 10:22:00 和 10:22:41。需区分提交与推送、复测时间，不凭提交时间推断推送时间。
 2. **Muse 补充实际巡检记录。** 据交接，10 分钟定时任务已运行，10:21 对 M1、M2 的文件范围与提交信息检查合格。M1 日志从 09:53 开始，现有交接仅列出一个巡检时点，尚无法核实全程覆盖。请提供定时任务起止时间、各次实查结果和异常跟进记录。缺失时如实列出，模板中的模拟数据不计入实查。
 
 **复用提示**　[巡检表第 2 节](https://github.com/yxk990529/ai-team-workspace/blob/b2865b83e6db6e0d774a32fbb05af5d696058749/三方协作工作区/review/patrol.md#L31) 要求异常主动报 yuan，[第 5 节报错行](https://github.com/yxk990529/ai-team-workspace/blob/b2865b83e6db6e0d774a32fbb05af5d696058749/三方协作工作区/review/patrol.md#L59) 只写了阻塞时上报。执行以本计划第 4 节为准，发现报错即报 yuan。建议 WB-02 统一措辞。
 
-**最终决定**　待 yuan 决定。建议由 Muse 组织补证并复审，Codex 核对后再报 yuan 确认。未获明确同意前不标记完成。
+## 7. 最终决定 · 已结项
+
+2026-12-21，yuan 审阅 [Codex 终审报告](https://github.com/yxk990529/ai-team-workspace/blob/5999d558457af0642dac613e48132d732ba21407/三方协作工作区/PLAN.md) 后选择 **A（接受交付，直接结项）**。验收版本为 M1 `9232f594`、M2 `b2865b83`、M3 `d5062f9b`。
+
+本次决定保留 M3 返工记录与时间差异、巡检时点覆盖证据不足两项意见，免除本次结项前补证和复审的要求。第 5 节巡检覆盖项仍未核实，保留未勾选状态。
